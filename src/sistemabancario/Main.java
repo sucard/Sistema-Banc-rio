@@ -1,4 +1,4 @@
-package sistema_bancario;
+package sistemabancario;
 import java.util.Scanner;
 
 
@@ -12,21 +12,26 @@ public class Main {
 		
 		Scanner sc = new Scanner(System.in);
 
-		System.out.println("Seja bem vindo(a)!!");
-		System.out.println("Selecione a opção desejada: ");
-		System.out.println("1 - Saldo");
-		System.out.println("2 - Sacar");
-		System.out.println("3 - Depositar");
-		System.out.println("4 - Sair");
-
-		int opcao = sc.nextInt();
-
+		int opcao = 0;
 		double saldo = 0.00;
 		double saque;
 		double deposito;
+	
+		System.out.println("Seja bem vindo(a) ao Sistema Bancario!!");
 
 		while (opcao != 4) {
 
+			System.out.println("----------------------------------------");
+			System.out.println("Selecione a opção desejada: ");
+			System.out.println("----------------------------------------");
+			System.out.println("1 - Saldo");
+			System.out.println("2 - Sacar");
+			System.out.println("3 - Depositar");
+			System.out.println("4 - Sair");	
+			System.out.println("----------------------------------------");
+			
+			opcao = sc.nextInt();
+			
 			switch (opcao) {
 			case 1:
 				System.out.printf("R$ %.2f%n", saldo);
@@ -36,11 +41,10 @@ public class Main {
 				System.out.println("Selecione o valor que deseja sacar: ");
 				saque = sc.nextDouble();
 				
-				if (saque > saldo) {
+				if (saque <= 0.0) {
+					System.out.println("Valor Invalido");
+				} else if (saque > saldo) {
 					System.out.println("Saldo insuficiente!");
-				}
-				else if (saldo <= 0) {
-					System.out.print("Valor Inválido!");
 				}
 				else {
 					saldo -= saque;
@@ -67,6 +71,7 @@ public class Main {
 				break;
 
 			case 4:
+				System.out.println("Encerrando sistema...");
 				break;
 
 			default:
@@ -75,15 +80,6 @@ public class Main {
 
 			}
 			
-
-			System.out.printf("%nSelecione a opção desejada: %n");
-			System.out.println("1 - Saldo");
-			System.out.println("2 - Sacar");
-			System.out.println("3 - Depositar");
-			System.out.println("4 - Sair");
-
-			opcao = sc.nextInt();
-
 		}
 
 		sc.close();
