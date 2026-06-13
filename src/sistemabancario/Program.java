@@ -1,10 +1,9 @@
 package sistemabancario;
 import java.util.Scanner;
-
-
 import java.util.Locale;
+import sistemabancario.entities.Client;
 
-public class Main {
+public class Program {
 
 	public static void main(String[] args) {
 
@@ -12,70 +11,73 @@ public class Main {
 		
 		Scanner sc = new Scanner(System.in);
 
-		int opcao = 0;
-		double saldo = 0.00;
-		double saque;
-		double deposito;
+		int option = 0;
+		double value; 
+			
+		System.out.println("Please insert your name: ");
+		String name = sc.nextLine();
+		
+		Client client = new Client(0.00, name);
 	
-		System.out.println("Seja bem vindo(a) ao Sistema Bancario!!");
+		System.out.println("Welcome " + name);
 
-		while (opcao != 4) {
+		while (option != 4) {
 
 			System.out.println("----------------------------------------");
-			System.out.println("Selecione a opção desejada: ");
+			System.out.println("Please, select the option you'd like to work on: ");
 			System.out.println("----------------------------------------");
-			System.out.println("1 - Saldo");
-			System.out.println("2 - Sacar");
-			System.out.println("3 - Depositar");
-			System.out.println("4 - Sair");	
+			System.out.println("1 - Bank balance");
+			System.out.println("2 - Withdrawal");
+			System.out.println("3 - Deposit");
+			System.out.println("4 - Exit");	
 			System.out.println("----------------------------------------");
 			
-			opcao = sc.nextInt();
+			option = sc.nextInt();
 			
-			switch (opcao) {
+			switch (option) {
 			case 1:
-				System.out.printf("R$ %.2f%n", saldo);
+				System.out.println(client);
 				break;
 
 			case 2:
-				System.out.println("Selecione o valor que deseja sacar: ");
-				saque = sc.nextDouble();
+				System.out.println("Insert the amount you'd like to Withdraw: ");
+				value = sc.nextDouble();
 				
-				if (saque <= 0.0) {
-					System.out.println("Valor Invalido");
-				} else if (saque > saldo) {
-					System.out.println("Saldo insuficiente!");
+				if (value <= 0.0) {
+					System.out.println("Invalid value");
+				} else if (value > client.getBalance()) {
+					System.out.println("Insufficient balance");
 				}
 				else {
-					saldo -= saque;
-					System.out.println("Saque realizado!");
-					System.out.printf("R$ %.2f%n", saldo);
+					client.withdrawal(value);
+					System.out.println("Withdrawal successful!");
+					System.out.println(client);
 				}
 				
 				break;
 
 			case 3:
-				System.out.println("Selecione o valor que deseja depositar: ");
+				System.out.println("Insert the amount you'd like to deposit: ");
 				
-				deposito = sc.nextDouble();
+				value = sc.nextDouble();
 				
-				if(deposito <= 0 ) {
-					System.out.println("Valor invalido!");
+				if(value <= 0 ) {
+					System.out.println("Invalid value");
 				}
 				else {
-					saldo += deposito;
-					System.out.println("Deposito realizado!");
-					System.out.printf("R$ %.2f%n", saldo);
+					client.bankDeposit(value);
+					System.out.println("Deposit successful!");
+					System.out.println(client);
 				}
 			
 				break;
 
 			case 4:
-				System.out.println("Encerrando sistema...");
+				System.out.println("Shutting down the system...");
 				break;
 
 			default:
-				System.out.println("Opção invalida!");
+				System.out.println("Invalid option!");
 				break;
 
 			}
